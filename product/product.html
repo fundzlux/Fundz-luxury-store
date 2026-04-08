@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundz Luxury Store</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1a1a1a,#3d3d3d);
+    color:#fff;
+    margin:0;
+}
+
+header {
+    text-align:center;
+    padding:20px;
+    background:#000;
+    color:gold;
+    font-size:2em;
+    font-weight:bold;
+}
+
+.cart-link {
+    display:block;
+    text-align:center;
+    margin:20px;
+    font-size:1.2em;
+    color:gold;
+    text-decoration:none;
+}
+
+.product-container {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.product {
+    background:#2c2c2c;
+    padding:15px;
+    border-radius:12px;
+    width:200px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(255,215,0,0.5);
+}
+
+.product img {
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+button {
+    margin-top:10px;
+    padding:10px;
+    background:gold;
+    color:#000;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>Fundz Luxury Store</header>
+
+<a class="cart-link" href="cart.html">View Cart 🛒</a>
+
+<div class="product-container" id="products"></div>
+
+<script>
+
+const products = [
+{ id:1, name:"Luxury Heels", price:15000, image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2" },
+{ id:2, name:"Men Sneakers", price:18000, image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff" },
+{ id:3, name:"Gold Necklace", price:12000, image:"https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0" },
+{ id:4, name:"Ladies Gown", price:20000, image:"https://images.unsplash.com/photo-1520975922284-7b0c6f3d5e0d" },
+{ id:5, name:"Men Luxury Shoe", price:25000, image:"https://images.unsplash.com/photo-1528701800489-20be3c69f3c5" },
+{ id:6, name:"Female Handbag", price:17000, image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3" },
+{ id:7, name:"Unisex Necklace", price:9000, image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f" },
+{ id:8, name:"Designer Heels", price:22000, image:"https://images.unsplash.com/photo-1593032465171-8f3a0d4d3b1c" },
+{ id:9, name:"Men Casual Shoe", price:16000, image:"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb" },
+{ id:10, name:"Luxury Wrist Jewelry", price:11000, image:"https://images.unsplash.com/photo-1519744346363-d8c2c89f2c3c" },
+
+{ id:11, name:"Female Sandals", price:14000, image:"https://images.unsplash.com/photo-1582582429416-4d7f0eab4d77" },
+{ id:12, name:"Men Leather Shoe", price:26000, image:"https://images.unsplash.com/photo-1618354691321-4dbebc4b9a4f" },
+{ id:13, name:"Luxury Dress", price:30000, image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d" },
+{ id:14, name:"Silver Necklace", price:10000, image:"https://images.unsplash.com/photo-1600180758890-6b94519a8ba5" },
+{ id:15, name:"Sport Sneakers", price:20000, image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77" },
+{ id:16, name:"Ladies Heels", price:19000, image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" },
+{ id:17, name:"Men Fashion Shoe", price:24000, image:"https://images.unsplash.com/photo-1528701800489-20be3c69f3c5" },
+{ id:18, name:"Chain Necklace", price:8000, image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad" },
+{ id:19, name:"Luxury Outfit", price:35000, image:"https://images.unsplash.com/photo-1483985988355-763728e1935b" },
+{ id:20, name:"Designer Bag", price:28000, image:"https://images.unsplash.com/photo-1591561954557-26941169b49e" },
+
+{ id:21, name:"Classic Heels", price:21000, image:"https://images.unsplash.com/photo-1549298916-b41d501d3772" },
+{ id:22, name:"Men Sneakers Pro", price:23000, image:"https://images.unsplash.com/photo-1528701800489-20be3c69f3c5" },
+{ id:23, name:"Luxury Necklace", price:13000, image:"https://images.unsplash.com/photo-1611599537845-1c7aca0091c0" },
+{ id:24, name:"Female Outfit", price:27000, image:"https://images.unsplash.com/photo-1520975922284-7b0c6f3d5e0d" },
+{ id:25, name:"Men Corporate Shoe", price:30000, image:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a" },
+{ id:26, name:"Ladies Purse", price:15000, image:"https://images.unsplash.com/photo-1593032465171-8f3a0d4d3b1c" },
+{ id:27, name:"Unisex Jewelry", price:9000, image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad" },
+{ id:28, name:"Fashion Heels", price:22000, image:"https://images.unsplash.com/photo-1582582429416-4d7f0eab4d77" },
+{ id:29, name:"Casual Sneakers", price:18000, image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff" },
+{ id:30, name:"Premium Necklace", price:14000, image:"https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0" }
+];
+
+const container = document.getElementById("products");
+
+products.forEach(product => {
+    container.innerHTML += `
+    <div class="product">
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>Price: ₦${product.price}</p>
+        <button onclick="addToCart(${product.id})">Add to Cart</button>
+    </div>`;
+});
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(id){
+    const item = products.find(p => p.id === id);
+    const exist = cart.find(p => p.id === id);
+
+    if(exist){
+        exist.quantity++;
+    } else {
+        cart.push({...item, quantity:1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(item.name + " added to cart!");
+}
+
+</script>
+
+</body>
+</html>

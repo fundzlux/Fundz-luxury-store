@@ -1,0 +1,102 @@
+
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Success</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f0f8ff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .success-message {
+    text-align: center;
+    background: #ffffffcc;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    z-index: 10;
+  }
+
+  .success-message h1 {
+    color: #28a745;
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff0;
+    opacity: 0.7;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="success-message">
+  <h1>🎉 You have successfully logged in! 🎉</h1>
+  <p>Redirecting to your dashboard...</p>
+</div>
+
+<script>
+  // Confetti generator
+  function createConfetti() {
+    const colors = ['#ff0', '#f00', '#0f0', '#00f', '#ff69b4', '#ffa500'];
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.width = confetti.style.height = (5 + Math.random() * 10) + 'px';
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 3000);
+  }
+
+  // Generate multiple confetti pieces
+  setInterval(createConfetti, 100);
+
+  // Redirect to dashboard after 5 seconds
+  setTimeout(() => {
+    window.location.href = 'dashboard.html';
+  }, 5000);
+</script>
+<script>
+let order = JSON.parse(localStorage.getItem("lastOrder")) || [];
+let total = localStorage.getItem("lastTotal") || 0;
+
+let box = document.getElementById("receipt");
+
+if(order.length === 0){
+    box.innerHTML = "No recent order";
+} else {
+    order.forEach(item=>{
+        box.innerHTML += `<p>${item.name} (x${item.qty})</p>`;
+    });
+
+    box.innerHTML += `<h3>Total: ₦${total}</h3>`;
+}
+</script>
+
+<div id="receipt"></div>
+
+</body>
+</html>

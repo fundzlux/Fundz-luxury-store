@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Fundz Luxury</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* Layout */
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: black;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    color: gold;
+}
+
+.sidebar button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background: gold;
+    color: black;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Cart items */
+.cart-item {
+    border-bottom: 1px solid gray;
+    padding: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Fundz Luxury</h2>
+
+        <button onclick="goProduct()">🛍 Product</button>
+        <button onclick="showCart()">🛒 Cart</button>
+        <button onclick="showSettings()">⚙ Settings</button>
+        <button onclick="goPayment()">💳 Payment</button>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="card">
+            <h3>Welcome, <span id="user"></span></h3>
+            <p>Available Balance: $<span id="balance">0</span></p>
+        </div>
+
+        <div id="content"></div>
+
+    </div>
+
+</div>
+
+<script>
+// Load username
+let username = localStorage.getItem("username") || "User";
+document.getElementById("user").innerText = username;
+
+// Load balance
+let balance = localStorage.getItem("balance") || 0;
+document.getElementById("balance").innerText = balance;
+
+// NAVIGATION
+function goProduct() {
+    window.location.href = "product.html";
+}
+
+function goPayment() {
+    window.location.href = "payment.html";
+}
+
+// CART DISPLAY
+function showCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let html = "<div class='card'><h3>Your Cart</h3>";
+
+    if(cart.length === 0) {
+        html += "<p>No items yet</p>";
+    } else {
+        cart.forEach(item => {
+            html += `<div class="cart-item">${item.name} - $${item.price}</div>`;
+        });
+    }
+
+    html += "</div>";
+    document.getElementById("content").innerHTML = html;
+}
+
+// SETTINGS
+function showSettings() {
+    let html = `
+    <div class="card">
+        <h3>Settings</h3>
+        <p><b>Username:</b> ${username}</p>
+        <p><b>Email:</b> user@email.com</p>
+
+        <button onclick="changeName()">Change Username</button>
+        <button onclick="resetAccount()">Reset Account</button>
+    </div>
+    `;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+// CHANGE USERNAME
+function changeName() {
+    let newName = prompt("Enter new username:");
+    if(newName) {
+        localStorage.setItem("username", newName);
+        location.reload();
+    }
+}
+
+// RESET ACCOUNT
+function resetAccount() {
+    localStorage.clear();
+    alert("Account reset!");
+    location.reload();
+}
+</script>
+
+// CHECK MANUAL PAYMENT
+let pending = localStorage.getItem("pendingPayment");
+
+if(pending) {
+    document.getElementById("balance").innerText += " (Pending ₦" + pending + ")";
+}
+</body>
+</html>

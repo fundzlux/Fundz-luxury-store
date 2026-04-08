@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundz Luxury Store - Cart</title>
+<style>
+    body { font-family:Arial,sans-serif; background:linear-gradient(135deg,#1a1a1a,#3d3d3d); color:#fff; margin:0; padding:0;}
+    header { text-align:center; padding:20px; background-color:#000; color:gold; font-size:2em; font-weight:bold;}
+    .cart-container { width:90%; margin:20px auto; background-color:#2c2c2c; padding:20px; border-radius:12px; box-shadow:0 0 15px rgba(255,215,0,0.5);}
+    table { width:100%; border-collapse:collapse;}
+    th, td { padding:10px; border-bottom:1px solid #555; text-align:center;}
+    th { color:gold; }
+    .total { font-size:1.5em; text-align:right; margin-top:15px;}
+    .checkout-btn { display:block; margin:20px auto; padding:15px 30px; font-size:1.2em; background-color:gold; color:#000; border:none; border-radius:10px; cursor:pointer; font-weight:bold; }
+    .checkout-btn:hover { background-color:#ffd700; }
+</style>
+</head>
+<body>
+<header>Your Cart</header>
+<div class="cart-container">
+    <table id="cartTable">
+        <thead>
+            <tr><th>Product</th><th>Price (₦)</th><th>Quantity</th><th>Subtotal (₦)</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div class="total" id="totalAmount">Total: ₦0</div>
+    <button class="checkout-btn" onclick="goToPayment()">Proceed to Payment</button>
+</div>
+
+<script>
+const userCartKey='user_cart';
+let cart = JSON.parse(localStorage.getItem(userCartKey))||[];
+
+function displayCart(){
+    const tbody=document.querySelector('#cartTable tbody');
+    tbody.innerHTML='';
+    let total=0;
+    cart.forEach(item=>{
+        const subtotal = item.price*item.quantity;
+        total+=subtotal;
+        const row=document.createElement('tr');
+        row.innerHTML=`<td>${item.name}</td><td>${item.price}</td><td>${item.quantity}</td><td>${subtotal}</td>`;
+        tbody.appendChild(row);
+    });
+    document.getElementById('totalAmount').innerText=`Total: ₦${total}`;
+}
+
+function goToPayment(){ window.location.href='payment.html'; }
+
+displayCart();
+</script>
+</body>
+</html>
